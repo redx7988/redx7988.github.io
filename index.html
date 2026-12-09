@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ritik Raj | CSE Student & Developer</title>
+    <link rel="canonical" href="https://redx7988.vercel.app/">
+    <title>Ritik Raj | CSE Student & Developer (Archive v1)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
         .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); }
         .gradient-text {
@@ -29,11 +30,81 @@
             50% { opacity: 0.5; }
         }
         .loading-pulse { animation: pulse-slow 1.5s infinite; }
+
+        /* Prestige Editorial Popup Styling (matches redx7988.vercel.app) */
+        .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
+        .font-tech { font-family: 'JetBrains Mono', monospace; }
+        #new-site-modal {
+            transition: opacity 0.28s ease;
+        }
+        #new-site-modal.modal-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #new-site-modal .modal-panel {
+            transition: transform 0.28s ease, opacity 0.28s ease;
+        }
+        #new-site-modal.modal-hidden .modal-panel {
+            transform: translateY(10px) scale(0.98);
+            opacity: 0;
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 selection:bg-indigo-100 selection:text-indigo-700">
+<body class="bg-slate-50 text-slate-900 selection:bg-indigo-100 selection:text-indigo-700 overflow-hidden">
 
-    <nav class="fixed w-full z-50 glass border-b border-slate-200/50">
+    <!-- Prestige Editorial Redirect / Choice Modal -->
+    <div id="new-site-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+         class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#050507]/85 backdrop-blur-md">
+        <div class="modal-panel relative w-full max-w-md rounded-2xl bg-[#0B0C0F] border border-[#C9A86A]/35 p-8 text-[#F2EFE9] shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
+            <!-- Top Row -->
+            <div class="flex items-center justify-between mb-6">
+                <span class="font-editorial text-xl tracking-tight text-[#F2EFE9]">RR<span class="text-[#C9A86A]">.</span></span>
+                <span class="inline-flex items-center gap-2 font-tech text-[11px] uppercase tracking-[0.14em] text-[#C9A86A]">
+                    <span class="w-1.5 h-1.5 rotate-45 bg-[#10B981] shadow-[0_0_8px_rgba(16,185,129,0.75)]"></span>
+                    New Version Live
+                </span>
+            </div>
+
+            <!-- Copy -->
+            <h2 id="modal-title" class="font-editorial text-3xl sm:text-4xl font-medium leading-tight text-[#F2EFE9] mb-3">
+                A newer portfolio is available.
+            </h2>
+            <p class="text-sm text-[#9A968E] leading-relaxed mb-7">
+                You've landed on my archived <span class="text-[#F2EFE9]/90 font-medium">v1</span> portfolio. You can head to my redesigned site with updated projects, Google Cloud &amp; NVIDIA credentials, and scroll animations—or stay here to explore the original archive.
+            </p>
+
+            <!-- Divider -->
+            <div class="h-px w-full bg-[#C9A86A]/20 mb-6"></div>
+
+            <!-- Actions -->
+            <div class="flex flex-col gap-3">
+                <a href="https://redx7988.vercel.app/"
+                   class="w-full py-3.5 px-5 rounded-lg bg-[#C9A86A] text-[#050507] font-tech text-xs uppercase tracking-[0.14em] font-semibold text-center hover:bg-[#E3C78F] transition-colors flex items-center justify-center gap-2">
+                    Visit New Portfolio
+                    <span aria-hidden="true">↗</span>
+                </a>
+                <button id="stay-archive-btn" type="button"
+                        class="w-full py-3 px-5 rounded-lg bg-transparent border border-[#C9A86A]/30 text-[#C4BFB6] font-tech text-xs uppercase tracking-[0.12em] hover:border-[#C9A86A]/70 hover:text-[#F2EFE9] transition-colors">
+                    Stay &amp; View Archived v1
+                </button>
+            </div>
+
+            <p class="mt-5 text-center font-tech text-[10px] tracking-[0.14em] uppercase text-[#9A968E]/70">
+                redx7988.vercel.app
+            </p>
+        </div>
+    </div>
+
+    <!-- Subtle Floating Pill (shown after user chooses to stay on v1) -->
+    <a id="archive-floating-pill" href="https://redx7988.vercel.app/"
+       class="hidden fixed bottom-5 right-5 z-50 items-center gap-2.5 px-4 py-2.5 rounded-lg bg-[#0B0C0F]/95 border border-[#C9A86A]/45 text-[#F2EFE9] shadow-xl hover:border-[#E3C78F] transition-all font-tech text-[11px] uppercase tracking-[0.12em]">
+        <span class="w-1.5 h-1.5 rotate-45 bg-[#10B981]"></span>
+        <span class="text-[#9A968E]">Archive v1</span>
+        <span class="text-[#C9A86A]">·</span>
+        <span class="text-[#E3C78F]">New Site ↗</span>
+    </a>
+
+    <nav class="fixed w-full z-40 glass border-b border-slate-200/50">
         <div class="max-w-6xl mx-auto px-6">
             <div class="flex justify-between h-20 items-center">
                 <div class="flex items-center gap-2">
@@ -46,7 +117,7 @@
                     <a href="#work" class="hover:text-indigo-600 transition-colors">Work</a>
                     <a href="#contact" class="px-5 py-2.5 bg-slate-900 text-white rounded-full hover:bg-indigo-600 transition-all">Contact</a>
                 </div>
-                <button id="mobile-menu-button" class="md:hidden text-slate-600 p-2">
+                <button id="mobile-menu-button" class="md:hidden text-slate-600 p-2" aria-label="Toggle Menu">
                     <i class="fas fa-bars-staggered text-xl"></i>
                 </button>
             </div>
@@ -57,6 +128,7 @@
             <a href="#ai-playground" class="block text-lg font-medium">AI Playground ✨</a>
             <a href="#work" class="block text-lg font-medium">Portfolio</a>
             <a href="#contact" class="block text-lg font-bold text-indigo-600">Hire Me</a>
+            <a href="https://redx7988.vercel.app/" class="block text-base font-bold text-slate-900 pt-2 border-t border-slate-200">Visit New Portfolio ↗</a>
         </div>
     </nav>
 
@@ -75,9 +147,9 @@
                         My Projects
                     </a>
                     <div class="flex items-center gap-6 ml-4">
-                        <a href="https://github.com/redx7988" target="_blank" class="text-slate-400 hover:text-slate-900 transition-colors text-xl" title="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/ritik-raj-347546371" target="_blank" class="text-slate-400 hover:text-indigo-600 transition-colors text-xl" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://www.instagram.com/ritik_raj.03/" target="_blank" class="text-slate-400 hover:text-pink-600 transition-colors text-xl" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://github.com/redx7988" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-900 transition-colors text-xl" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/redx7988/" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-indigo-600 transition-colors text-xl" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://www.instagram.com/ritik_raj.03/" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-pink-600 transition-colors text-xl" title="Instagram"><i class="fab fa-instagram"></i></a>
                     </div>
                 </div>
             </div>
@@ -123,7 +195,7 @@
                         </button>
                     </div>
                     <div id="roadmap-output" class="mt-6 text-sm text-slate-300 leading-relaxed max-h-60 overflow-y-auto custom-scrollbar">
-                        </div>
+                    </div>
                 </div>
 
                 <div class="p-8 rounded-3xl ai-card bg-slate-800/50 border border-slate-700">
@@ -152,14 +224,14 @@
         <div class="max-w-6xl mx-auto px-6">
             <div class="grid lg:grid-cols-3 gap-16">
                 <div class="lg:col-span-1">
-                    <h2 class="text-3xl font-bold mb-6">Education & Goals</h2>
+                    <h2 class="text-3xl font-bold mb-6">Education &amp; Goals</h2>
                     <p class="text-slate-500 mb-6 leading-relaxed">
                         I am a Computer Science Engineering student at <strong>SRM Institute of Science and Technology, Kattankulathur</strong>. 
                     </p>
                     <p class="text-slate-500 mb-8 leading-relaxed">
                         My passion lies in solving complex problems through code. I am currently honing my skills in C++, Data Structures, and Modern Web Development.
                     </p>
-                    <a href="https://www.linkedin.com/in/ritik-raj-347546371" target="_blank" class="text-indigo-600 font-bold flex items-center gap-2 group">
+                    <a href="https://www.linkedin.com/in/redx7988/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-bold flex items-center gap-2 group">
                         Connect on LinkedIn <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
                     </a>
                 </div>
@@ -210,7 +282,7 @@
                              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 grayscale hover:grayscale-0"
                              alt="AI SmartPlanner">
                         <div class="absolute inset-0 bg-indigo-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                            <a href="https://github.com/rr0929/smart-planner" target="_blank" class="px-8 py-4 bg-white rounded-full font-bold text-indigo-900 hover:bg-indigo-50 transition-colors shadow-lg">View Repository</a>
+                            <a href="https://github.com/rr0929/smart-planner" target="_blank" rel="noopener noreferrer" class="px-8 py-4 bg-white rounded-full font-bold text-indigo-900 hover:bg-indigo-50 transition-colors shadow-lg">View Repository</a>
                         </div>
                     </div>
                     <div class="text-center">
@@ -229,8 +301,8 @@
                 <h2 class="text-4xl md:text-5xl font-bold mb-4 leading-tight">Want to collaborate? <br><span class="text-indigo-400">Reach out.</span></h2>
                 <p class="text-slate-400 mb-8 text-lg leading-relaxed">
                     Drop me an email at <a href="mailto:ritikra94@gmail.com" class="text-indigo-400 hover:text-indigo-300 transition-colors font-semibold">ritikra94@gmail.com</a> or find me on 
-                    <a href="https://www.linkedin.com/in/ritik-raj-347546371" target="_blank" class="text-indigo-400 hover:text-indigo-300 transition-colors font-semibold underline decoration-2 underline-offset-4">LinkedIn</a> or 
-                    <a href="https://www.instagram.com/ritik_raj.03/" target="_blank" class="text-indigo-400 hover:text-indigo-300 transition-colors font-semibold underline decoration-2 underline-offset-4">Instagram</a>.
+                    <a href="https://www.linkedin.com/in/redx7988/" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 transition-colors font-semibold underline decoration-2 underline-offset-4">LinkedIn</a> or 
+                    <a href="https://www.instagram.com/ritik_raj.03/" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 transition-colors font-semibold underline decoration-2 underline-offset-4">Instagram</a>.
                 </p>
                 <form id="contact-form" class="space-y-6">
                     <div class="grid md:grid-cols-2 gap-6">
@@ -250,7 +322,7 @@
     </section>
 
     <footer class="py-12 border-t border-slate-100">
-        <div class="max-w-6xl mx-auto px-6 flex flex-col md:row justify-between items-center gap-6">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="text-center md:text-left">
                 <p class="text-slate-900 font-bold mb-1">Ritik Raj</p>
                 <p class="text-slate-400 text-sm">© 2026 SRM KTR CSE Student</p>
@@ -260,15 +332,40 @@
                     ritikra94@gmail.com
                 </a>
                 <div class="flex gap-8 text-slate-400">
-                    <a href="https://www.linkedin.com/in/ritik-raj-347546371" target="_blank" class="hover:text-indigo-600 transition-colors" title="LinkedIn"><i class="fab fa-linkedin text-lg"></i></a>
-                    <a href="https://github.com/redx7988" target="_blank" class="hover:text-indigo-600 transition-colors" title="GitHub"><i class="fab fa-github text-lg"></i></a>
-                    <a href="https://www.instagram.com/ritik_raj.03/" target="_blank" class="hover:text-pink-600 transition-colors" title="Instagram"><i class="fab fa-instagram text-lg"></i></a>
+                    <a href="https://www.linkedin.com/in/redx7988/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition-colors" title="LinkedIn"><i class="fab fa-linkedin text-lg"></i></a>
+                    <a href="https://github.com/redx7988" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition-colors" title="GitHub"><i class="fab fa-github text-lg"></i></a>
+                    <a href="https://www.instagram.com/ritik_raj.03/" target="_blank" rel="noopener noreferrer" class="hover:text-pink-600 transition-colors" title="Instagram"><i class="fab fa-instagram text-lg"></i></a>
                 </div>
             </div>
         </div>
     </footer>
 
     <script>
+        // --- New Portfolio Choice Modal ---
+        const newSiteModal = document.getElementById('new-site-modal');
+        const stayArchiveBtn = document.getElementById('stay-archive-btn');
+        const archivePill = document.getElementById('archive-floating-pill');
+
+        function dismissNewSiteModal() {
+            newSiteModal.classList.add('modal-hidden');
+            document.body.classList.remove('overflow-hidden');
+            setTimeout(() => {
+                newSiteModal.style.display = 'none';
+                archivePill.classList.remove('hidden');
+                archivePill.classList.add('flex');
+            }, 280);
+        }
+
+        stayArchiveBtn.addEventListener('click', dismissNewSiteModal);
+        newSiteModal.addEventListener('click', (e) => {
+            if (e.target === newSiteModal) dismissNewSiteModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !newSiteModal.classList.contains('modal-hidden')) {
+                dismissNewSiteModal();
+            }
+        });
+
         // --- Gemini API Configuration ---
         const apiKey = "";
         const GEMINI_MODEL = "gemini-2.5-flash-preview-09-2025";
@@ -321,15 +418,22 @@
 
         // --- Feature 2: AI Assistant ---
         async function askAssistant() {
-            const input = document.getElementById('chat-input').value;
+            const inputEl = document.getElementById('chat-input');
+            const input = inputEl.value.trim();
             const container = document.getElementById('chat-container');
             const btn = document.getElementById('chat-btn');
 
             if (!input) return;
 
-            // Add User Message
-            container.innerHTML += `<div class="text-white text-xs text-right mb-2"><span class="bg-indigo-600/30 px-3 py-1.5 rounded-lg inline-block">You: ${input}</span></div>`;
-            document.getElementById('chat-input').value = '';
+            const userRow = document.createElement('div');
+            userRow.className = 'text-white text-xs text-right mb-2';
+            const userBubble = document.createElement('span');
+            userBubble.className = 'bg-indigo-600/30 px-3 py-1.5 rounded-lg inline-block';
+            userBubble.textContent = `You: ${input}`;
+            userRow.appendChild(userBubble);
+            container.appendChild(userRow);
+
+            inputEl.value = '';
             container.scrollTop = container.scrollHeight;
 
             btn.disabled = true;
@@ -338,8 +442,13 @@
             const systemPrompt = "You are the AI Assistant for Ritik Raj. Ritik is a CSE student at SRM KTR learning Web Dev, C++, and DSA. His email is ritikra94@gmail.com. His GitHub is redx7988. Answer questions as if you are his personal bot. Be polite, concise, and professional.";
             const response = await callGemini(input, systemPrompt);
 
-            // Add AI Message
-            container.innerHTML += `<div class="text-slate-300 text-xs text-left mb-2"><span class="bg-slate-800 px-3 py-1.5 rounded-lg inline-block">Assistant: ${response}</span></div>`;
+            const aiRow = document.createElement('div');
+            aiRow.className = 'text-slate-300 text-xs text-left mb-2';
+            const aiBubble = document.createElement('span');
+            aiBubble.className = 'bg-slate-800 px-3 py-1.5 rounded-lg inline-block';
+            aiBubble.textContent = `Assistant: ${response}`;
+            aiRow.appendChild(aiBubble);
+            container.appendChild(aiRow);
             container.scrollTop = container.scrollHeight;
             
             btn.disabled = false;
